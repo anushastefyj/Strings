@@ -1,0 +1,26 @@
+{% extends "master.html" %}
+{% block content %}
+
+<h1>Welcome To Student Data</h1>
+
+<table border="1" class="table-view">
+<tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>HT No</th>
+    <th>Mobile</th>
+    <th>Period of Validity</th>
+</tr>
+
+{% for x in data %}
+<tr>
+    <td>{{ x.name }}</td>
+    <td>{{ x.course }}</td>
+    <td>{{ x.ht_no }}</td>
+    <td>{{ x.mobile }}</td>
+    <td>{{ x.pov }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block start %}
+
+<style>
+  .text {
+    color: green;
+    font-weight: bold;
+  }
+
+  .recipe-img {
+    height: 100px;
+  }
+</style>
+
+<div class="container mt-5">
+
+  <!-- Add Recipe Form -->
+  <form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2 class="text text-center">GeeksforGeeks</h2>
+    <h3>Add Recipe</h3>
+    <hr>
+
+    <div class="form-group">
+      <label for="recipe_name">Recipe Name</label>
+      <input
+        id="recipe_name"
+        name="recipe_name"
+        type="text"
+        class="form-control"
+        placeholder="Enter recipe name"
+        required>
+    </div>
+    <div class="text-right mb-3">
+  <a href="{% url 'generate_pdf' %}" target="_blank" class="btn btn-dark">
+    Print PDF
+  </a>
+</div>
+
+    <div class="form-group">
+      <label for="recipe_description">Recipe Description</label>
+      <textarea
+        id="recipe_description"
+        name="recipe_description"
+        class="form-control"
+        placeholder="Enter recipe description"
+        required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="recipe_image">Recipe Image</label>
+      <input
+        id="recipe_image"
+        name="recipe_image"
+        type="file"
+        class="form-control"
+        title="Upload recipe image">
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Recipe</button>
+  </form>
+
+  <hr>
+
+  <!-- Search Form -->
+  <form method="get">
+    <div class="mx-auto col-6 mt-5">
+      <div class="form-group">
+        <label for="search">Search Food</label>
+        <input
+          id="search"
+          name="search"
+          type="text"
+          class="form-control"
+          placeholder="Search recipe">
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  <!-- Table -->
+  <table class="table mt-5">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Recipe Name</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in recipes %}
+      <tr>
+        <th>{{ forloop.counter }}</th>
+        <td>{{ recipe.recipe_name }}</td>
+        <td>{{ recipe.recipe_description }}</td>
+        <td>
+          {% if recipe.recipe_image %}
+            <img
+              src="{{ recipe.recipe_image.url }}"
+              alt="Image of {{ recipe.recipe_name }}"
+              class="recipe-img">
+          {% else %}
+            No Image
+          {% endif %}
+        </td>
+        <td>
+          <a href="/delete_recipe/{{ recipe.id }}" class="btn btn-danger m-1">Delete</a>
+          <a href="/update_recipe/{{ recipe.id }}" class="btn btn-success m-1">Update</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+
+{% endblock %}

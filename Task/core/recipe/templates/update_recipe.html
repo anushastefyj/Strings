@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block start %}
+
+<style>
+  .text {
+    color: green;
+    font-weight: bold;
+  }
+
+  .recipe-img {
+    height: 120px;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="container mt-5">
+
+  <form class="col-6 mx-auto card p-4 shadow-lg" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2 class="text text-center">GeeksforGeeks</h2>
+    <h3 class="text-center">Update Recipe</h3>
+    <hr>
+
+    <!-- Recipe Name -->
+    <div class="form-group">
+      <label for="recipe_name">Recipe Name</label>
+      <input
+        id="recipe_name"
+        name="recipe_name"
+        type="text"
+        class="form-control"
+        value="{{ recipe.recipe_name }}"
+        placeholder="Enter recipe name"
+        required>
+    </div>
+
+    <!-- Recipe Description -->
+    <div class="form-group">
+      <label for="recipe_description">Recipe Description</label>
+      <textarea
+        id="recipe_description"
+        name="recipe_description"
+        class="form-control"
+        placeholder="Enter recipe description"
+        required>{{ recipe.recipe_description }}</textarea>
+    </div>
+
+    <!-- Current Image -->
+    {% if recipe.recipe_image %}
+    <div class="form-group">
+      <label>Current Image</label><br>
+      <img
+        src="{{ recipe.recipe_image.url }}"
+        alt="Current image of {{ recipe.recipe_name }}"
+        class="recipe-img">
+    </div>
+    {% endif %}
+
+    <!-- Upload New Image -->
+    <div class="form-group">
+      <label for="recipe_image">Change Image</label>
+      <input
+        id="recipe_image"
+        name="recipe_image"
+        type="file"
+        class="form-control"
+        title="Upload new recipe image">
+    </div>
+
+    <button type="submit" class="btn btn-success">Update Recipe</button>
+    <a href="/" class="btn btn-secondary ml-2">Cancel</a>
+
+  </form>
+
+</div>
+
+{% endblock %}
